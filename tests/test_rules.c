@@ -116,4 +116,4 @@ int main(void)
     }
     printf("\nTous les tests passent\n");
     return EXIT_SUCCESS;
-}
+} // modif tkt
