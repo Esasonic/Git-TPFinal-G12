@@ -22,4 +22,7 @@ test: $(TEST_SRC) src/*.h
 clean:
 	rm -rf $(NAME) $(TEST_NAME) *.dSYM
 
+SRCS = src/main.c src/file.c
+OBJS = $(SRCS:.c=.o)
+
 .PHONY: all run test clean

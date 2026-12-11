@@ -1,3 +1,6 @@
+saves/*
+!saves/.gitkeep
+
 # Fichiers objets et exécutables
 *.o
 *.out
