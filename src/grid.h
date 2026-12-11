@@ -22,4 +22,10 @@ Cell **copyGrid(Cell **source);
 /* Libère toute la mémoire d'une grille (accepte NULL). */
 void freeGrid(Cell **grid);
 
+/* Nombre de cellules vivantes dans la grille. */
+int countAliveCells(Cell **grid);
+
+/* 1 si les deux grilles sont identiques cellule par cellule, 0 sinon. */
+int gridsAreEqual(Cell **a, Cell **b);
+
 #endif
