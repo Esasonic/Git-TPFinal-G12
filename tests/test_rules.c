@@ -64,11 +64,47 @@ static void testBlinker(void)
     freeGrid(grid);
 }
 
+static void testCountAliveCells(void)
+{
+    printf("countAliveCells\n");
+    Cell **grid = createEmptyGrid();
+    CHECK(countAliveCells(grid) == 0, "une grille vide a 0 cellule vivante");
+    freeGrid(grid);
+
+    grid = createBlinker();
+    CHECK(countAliveCells(grid) == 3, "le clignotant a 3 cellules vivantes");
+    grid[0][0].status = ALIVE;
+    grid[GRID_SIZE - 1][GRID_SIZE - 1].status = ALIVE;
+    CHECK(countAliveCells(grid) == 5, "les coins sont comptés");
+    freeGrid(grid);
+}
+
+static void testGridsAreEqual(void)
+{
+    printf("gridsAreEqual\n");
+    Cell **a = createBlinker();
+    Cell **b = copyGrid(a);
+    CHECK(gridsAreEqual(a, b) == 1, "une grille est égale à sa copie");
+    CHECK(gridsAreEqual(a, a) == 1, "une grille est égale à elle-même");
+
+    b[GRID_SIZE - 1][GRID_SIZE - 1].status = ALIVE;
+    CHECK(gridsAreEqual(a, b) == 0, "une seule cellule différente suffit");
+
+    Cell **empty = createEmptyGrid();
+    CHECK(gridsAreEqual(a, empty) == 0, "le clignotant est différent d'une grille vide");
+
+    freeGrid(a);
+    freeGrid(b);
+    freeGrid(empty);
+}
+
 int main(void)
 {
     testNextState();
     testCountNeighbours();
     testBlinker();
+    testCountAliveCells();
+    testGridsAreEqual();
 
     if (failures > 0) {
         printf("\n%d test(s) en échec\n", failures);
@@ -76,4 +112,4 @@ int main(void)
     }
     printf("\nTous les tests passent\n");
     return EXIT_SUCCESS;
-}
+} // modif tkt

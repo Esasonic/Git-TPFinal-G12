@@ -15,4 +15,8 @@ void printMenu(void);
 /* Pose une question et lit un entier au clavier (redemande tant que la saisie est invalide). */
 int askInt(const char *question);
 
+/* Comme askInt, mais redemande tant que la valeur n'est pas dans [min, max].
+ * Retourne -1 si l'entrée est terminée (Ctrl+D). */
+int askIntInRange(const char *question, int min, int max);
+
 #endif
